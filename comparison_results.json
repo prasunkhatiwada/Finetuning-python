@@ -1,0 +1,43 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "dataset": "flytech/python-codes-25k",
+  "base_pass_at_1": 1.0,
+  "lora_pass_at_1": 1.0,
+  "delta": 0.0,
+  "tasks": [
+    {
+      "id": "is_palindrome",
+      "base": {
+        "passed": true,
+        "returncode": 0,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.02s",
+        "stderr": "",
+        "code": "def is_palindrome(s: str) -> bool:\n    s = ''.join(c.lower() for c in s if c.isalnum())\n    return s == s[::-1]\n"
+      },
+      "lora": {
+        "passed": true,
+        "returncode": 0,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.06s",
+        "stderr": "",
+        "code": "def is_palindrome(s: str) -> bool:\n    s = ''.join(c.lower() for c in s if c.isalnum())\n    return s == s[::-1]\n"
+      }
+    },
+    {
+      "id": "two_sum",
+      "base": {
+        "passed": true,
+        "returncode": 0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.01s",
+        "stderr": "",
+        "code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n"
+      },
+      "lora": {
+        "passed": true,
+        "returncode": 0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.01s",
+        "stderr": "",
+        "code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n"
+      }
+    }
+  ]
+}
